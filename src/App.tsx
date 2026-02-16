@@ -112,8 +112,11 @@ function App() {
             <a href="https://x.com/IndianJones_Dev" target="_blank" rel="noopener noreferrer" className="cta">
               TWITTER
             </a>
-            <a href="https://dexscreener.com" target="_blank" rel="noopener noreferrer" className="cta">
+            <a href="https://dexscreener.com/solana/GSAsm2TdTQoaqkrdiUtVhkyrxuG27YwQzAYzz2yppump" target="_blank" rel="noopener noreferrer" className="cta">
               CHART
+            </a>
+            <a href="https://jup.ag/swap/SOL-GSAsm2TdTQoaqkrdiUtVhkyrxuG27YwQzAYzz2yppump" target="_blank" rel="noopener noreferrer" className="cta">
+              BUY
             </a>
           </div>
         </div>
