@@ -1,0 +1,21 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Special Elite', monospace;
+  background: #0a0a0a;
+  color: #00ff00;
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+#root {
+  min-height: 100vh;
+}

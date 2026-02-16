@@ -1,0 +1,427 @@
+/* CURSED SITE v2 - MAXIMUM WEIRD */
+
+.site {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ═══ VHS / CRT EFFECTS ═══ */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.3) 2px,
+    rgba(0, 0, 0, 0.3) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* Random flash overlay */
+.flash-msg {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1rem;
+  color: #ff0000;
+  text-shadow: 0 0 20px #ff0000;
+  z-index: 9997;
+  animation: flashIn 0.2s;
+  pointer-events: none;
+}
+
+@keyframes flashIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(2); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* ═══ GLITCH ═══ */
+.glitch .hero-image {
+  animation: glitchImg 0.1s infinite;
+}
+
+@keyframes glitchImg {
+  0% { filter: hue-rotate(0deg); }
+  25% { filter: hue-rotate(90deg) saturate(2); }
+  50% { filter: hue-rotate(-90deg); }
+  75% { filter: hue-rotate(180deg); }
+  100% { filter: hue-rotate(0deg); }
+}
+
+/* ═══ HERO ═══ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: 
+    radial-gradient(ellipse at center, #1a0a0a 0%, #000 70%),
+    linear-gradient(180deg, #0d0505 0%, #000 100%);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300ff00' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 900px;
+}
+
+.title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  margin: 0 0 1rem;
+  text-shadow: 3px 3px 0 #ff00ff, -2px -2px 0 #00ffff;
+  letter-spacing: 0.1em;
+}
+
+.title-r { color: #ff6b35; }
+.title-g { color: #00ff00; }
+
+.title-glitch .title-r {
+  animation: glitchR 0.1s infinite;
+}
+
+.title-glitch .title-g {
+  animation: glitchG 0.1s infinite;
+}
+
+@keyframes glitchR {
+  0% { transform: translate(0); }
+  20% { transform: translate(-3px, 2px); }
+  40% { transform: translate(3px, -2px); }
+  60% { transform: translate(-2px, 3px); }
+  80% { transform: translate(2px, -3px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes glitchG {
+  0% { transform: translate(0); }
+  20% { transform: translate(3px, -2px); }
+  40% { transform: translate(-3px, 2px); }
+  60% { transform: translate(2px, -3px); }
+  80% { transform: translate(-2px, 3px); }
+  100% { transform: translate(0); }
+}
+
+/* THE IMAGE - centerpiece */
+.image-container {
+  position: relative;
+  margin: 2rem 0;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border: 4px solid #00ff00;
+  box-shadow: 
+    0 0 30px rgba(0, 255, 0, 0.3),
+    0 0 60px rgba(255, 0, 255, 0.2),
+    inset 0 0 50px rgba(0, 0, 0, 0.5);
+  transition: transform 0.1s ease-out;
+}
+
+.hero-image.blink {
+  filter: brightness(0.3);
+  transition: filter 0.05s;
+}
+
+.airpods-badge {
+  position: absolute;
+  bottom: -10px;
+  right: 10%;
+  background: #000;
+  color: #00ff00;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.7rem;
+  border: 2px solid #00ff00;
+  transform: rotate(5deg);
+  animation: badgePulse 2s infinite;
+}
+
+.cursed-badge {
+  position: absolute;
+  top: -5px;
+  left: 10%;
+  background: #ff0000;
+  color: #fff;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.6rem;
+  transform: rotate(-8deg);
+  animation: badgeShake 3s infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes badgeShake {
+  0%, 100% { transform: rotate(-8deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(-11deg); }
+}
+
+.tagline {
+  font-family: 'Special Elite', monospace;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: #ff6b35;
+  margin: 1rem 0 0.5rem;
+  letter-spacing: 0.3em;
+}
+
+.symbol {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.5rem;
+  color: #00ff00;
+  margin: 0.5rem 0 1.5rem;
+  text-shadow: 0 0 20px #00ff00;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.cta {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+  padding: 1rem 2rem;
+  background: #00ff00;
+  color: #000;
+  border: 3px solid #ff00ff;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.cta:hover {
+  background: #ff00ff;
+  color: #00ff00;
+  box-shadow: 0 0 30px #ff00ff;
+  transform: scale(1.05);
+}
+
+/* ═══ SECTIONS ═══ */
+.section {
+  padding: 3rem 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  border-top: 2px dashed #00ff00;
+}
+
+.section h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.7rem, 2.5vw, 1rem);
+  color: #ff00ff;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.broken {
+  text-align: center;
+}
+
+.broken p {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Tokenomics - terminal style */
+.tokenomics .code-block {
+  background: #0a0a0a;
+  border: 2px solid #00ff00;
+  padding: 1.5rem;
+  overflow-x: auto;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.85rem;
+  color: #00ff00;
+  white-space: pre;
+}
+
+/* Roadmap */
+.roadmap .phases {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.phase {
+  background: rgba(0, 255, 0, 0.05);
+  border-left: 4px solid #ff00ff;
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.phase:hover {
+  background: rgba(255, 0, 255, 0.1);
+  transform: translateX(10px);
+}
+
+/* Memes */
+.memes .sub {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.meme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.meme-cell {
+  background: #111;
+  border: 2px solid #333;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.75rem;
+  animation: memeFloat 4s ease-in-out infinite;
+}
+
+.meme-cell:hover {
+  border-color: #ff00ff;
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+}
+
+@keyframes memeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Marquee */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 2px solid #00ff00;
+  border-bottom: 2px solid #00ff00;
+  padding: 0.5rem 0;
+}
+
+.marquee span {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+  font-size: 0.8rem;
+  color: #00ff00;
+  letter-spacing: 0.5em;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Footer */
+.footer {
+  padding: 2rem;
+  text-align: center;
+  border-top: 2px dashed #00ff00;
+}
+
+.footer p {
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+}
+
+.footer .tiny {
+  font-size: 0.6rem;
+  color: #333;
+}
+
+/* Virus popup */
+.virus-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  cursor: pointer;
+}
+
+.virus-box {
+  background: #0a0a0a;
+  border: 4px solid #ff0000;
+  padding: 2rem;
+  max-width: 400px;
+  text-align: center;
+}
+
+.virus-box h3 {
+  color: #ff0000;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.virus-box p {
+  color: #00ff00;
+  margin: 0.5rem 0;
+}
+
+.virus-small {
+  color: #666 !important;
+  font-size: 0.8rem;
+}
+
+.virus-box button {
+  margin-top: 1rem;
+  padding: 0.8rem 1.5rem;
+  background: #ff0000;
+  color: #fff;
+  border: none;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  cursor: pointer;
+}
+
+.virus-box button:hover {
+  background: #00ff00;
+  color: #000;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .title {
+    font-size: 1rem;
+  }
+  
+  .airpods-badge {
+    font-size: 0.5rem;
+    right: 5%;
+  }
+}
