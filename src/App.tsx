@@ -109,7 +109,7 @@ function App() {
           <p className="tagline">THE CURSE HAS BEEN TOKENIZED</p>
           <p className="symbol">$JONEZ</p>
           <div className="cta-buttons">
-            <a href="https://x.com/indianjonez" target="_blank" rel="noopener noreferrer" className="cta">
+            <a href="https://x.com/IndianJones_Dev" target="_blank" rel="noopener noreferrer" className="cta">
               TWITTER
             </a>
             <a href="https://dexscreener.com" target="_blank" rel="noopener noreferrer" className="cta">
